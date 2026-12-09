@@ -14,7 +14,9 @@
       "runtime": "Python",
       "pythonConfig": {
         "pythonExecutable": "python",
-        "arguments": "-m aurarouter.cli --config auraconfig.yaml"
+        "arguments": "-m aurarouter.cli --config auraconfig.yaml",
+        "managedVenv": "auracore",
+        "managedVenvName": "auracore"
       }
     }
   ],
@@ -32,6 +34,9 @@
     ],
     "entrypointCommand": "-m aurarouter.gui.app",
     "skills": ["skills/aurarouter"],
+    "managedVenvName": "auracore",
+    "compatibleMvenvs": ["auracore"],
+    "mvenvVersion": "1.0.0",
     "createDesktopShortcut": true,
     "createLaunchers": true,
     "tags": [
