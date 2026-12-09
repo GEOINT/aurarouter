@@ -1,0 +1,51 @@
+{% set name = "aurarouter" %}
+{% set version = "0.6.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  entry_points:
+    - aurarouter = aurarouter.cli:main
+    - aurarouter-gui = aurarouter.gui.app:main
+    - aurarouter-mas = aurarouter.auragrid.mas_host:main
+
+requirements:
+  host:
+    - python >=3.12
+    - pip
+    - setuptools >=61.0
+    - wheel
+  run:
+    - python >=3.12
+    - httpx
+    - pyyaml
+    - onnxruntime >=1.17.0
+    - numpy >=2.0.0
+    - tokenizers >=0.19.0
+    - pillow >=10.0.0
+    # - mcp <2  # enable once conda-forge/AuraCore channel constraints are pinned
+    # - benchwarmer >=0.1.0  # enable once AuraCore conda channel is configured
+
+test:
+  imports:
+    - aurarouter
+
+about:
+  home: https://auracoredynamics.com/aurarouter/
+  license: Apache-2.0
+  license_family: Apache
+  license_file: LICENSE
+  summary: Multi-model MCP routing fabric for local and cloud LLMs.
+  dev_url: https://github.com/AuraCoreDynamics/aurarouter
+
+extra:
+  recipe-maintainers:
+    - auracoredynamics
